@@ -1,6 +1,5 @@
 export type Plan = 'basic' | 'premium'
 
-export type FormStep = 1 | 2 | 3 | 4
 
 export interface BookingFormData {
   name: string

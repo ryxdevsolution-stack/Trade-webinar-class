@@ -1,3 +1,5 @@
-// ⚠️  Replace with your actual Razorpay Key ID from dashboard.razorpay.com
-// Use rzp_test_XXXX for testing, rzp_live_XXXX for production
-export const RAZORPAY_KEY_ID = 'rzp_test_REPLACE_WITH_YOUR_KEY'
+const key = import.meta.env.VITE_RAZORPAY_KEY_ID
+if (import.meta.env.DEV && !key) {
+  console.warn('⚠️  VITE_RAZORPAY_KEY_ID is not set. Payments will not work.')
+}
+export const RAZORPAY_KEY_ID = key ?? ''
